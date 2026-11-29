@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Paper Explainer</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+    <!-- ================================================================
+         HEADER
+         ================================================================ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <h1>Research Paper Explainer</h1>
+                <p class="header-subtitle">Research Paper Question Answering System Using RAG</p>
+            </div>
+            <nav class="header-nav">
+                <a href="#about-modal" id="about-link" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN LAYOUT — Left Panel + Right Panel
+         ================================================================ -->
+    <main class="main-layout">
+
+        <!-- ---- LEFT PANEL: Document Management ---- -->
+        <aside class="panel-left">
+            <h2 class="panel-heading">Research Paper</h2>
+
+            <!-- Upload form -->
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="file-select-area" id="file-select-area">
+                    <input type="file" id="pdf-input" name="pdf_file" accept=".pdf" hidden />
+                    <button type="button" id="browse-btn" class="btn btn-secondary">
+                        Choose PDF File
+                    </button>
+                    <p class="file-hint" id="file-name-display">No file selected</p>
+                </div>
+
+                <button type="submit" id="upload-btn" class="btn btn-primary" disabled>
+                    Upload &amp; Process
+                </button>
+            </form>
+
+            <!-- Status area — shown after upload -->
+            <div id="doc-status-area" class="doc-status-area hidden">
+                <div class="status-bar">
+                    <span id="status-indicator" class="status-dot"></span>
+                    <span id="status-text" class="status-text">Idle</span>
+                </div>
+
+                <!-- Document info card — appears after successful processing -->
+                <div id="doc-info-card" class="doc-info-card hidden">
+                    <table class="doc-info-table">
+                        <tbody>
+                            <tr>
+                                <td class="info-label">File</td>
+                                <td class="info-value" id="info-filename">—</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Size</td>
+                                <td class="info-value" id="info-size">—</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Pages</td>
+                                <td class="info-value" id="info-pages">—</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Chunks</td>
+                                <td class="info-value" id="info-chunks">—</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Vectors</td>
+                                <td class="info-value" id="info-vectors">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Loaded papers list (multi-paper) -->
+                <div id="papers-list-section" class="hidden">
+                    <p class="papers-list-label">Loaded Papers</p>
+                    <ul id="papers-list" class="papers-list"></ul>
+                </div>
+
+                <!-- Reset button -->
+                <button id="reset-btn" class="btn btn-danger hidden">
+                    Remove All &amp; Reset
+                </button>
+            </div>
+        </aside>
+
+        <!-- ---- RIGHT PANEL: Question Answering ---- -->
+        <section class="panel-right">
+            <h2 class="panel-heading">Ask a Question</h2>
+            <p class="panel-description">
+                Answers are generated using the content of your uploaded research paper.
+                The system retrieves relevant passages and uses an LLM to form a grounded response.
+            </p>
+
+            <!-- Pre-upload placeholder -->
+            <div id="pre-upload-notice" class="pre-upload-notice">
+                <p>Please upload a research paper PDF using the left panel to begin.</p>
+            </div>
+
+            <!-- Conversation area — hidden until paper is loaded -->
+            <div id="qa-section" class="qa-section hidden">
+
+                <!-- Example question suggestions -->
+                <div id="example-questions" class="example-questions">
+                    <p class="example-label">Example questions:</p>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-q="What is the main objective of this paper?">What is the main objective of this paper?</button>
+                        <button class="example-btn" data-q="Explain the methodology used in this research.">Explain the methodology used in this research.</button>
+                        <button class="example-btn" data-q="What are the major findings of this study?">What are the major findings of this study?</button>
+                        <button class="example-btn" data-q="What are the limitations of this study?">What are the limitations of this study?</button>
+                    </div>
+                </div>
+
+                <!-- Conversation history -->
+                <div id="conversation" class="conversation" aria-live="polite" aria-label="Conversation">
+                    <!-- Q&A entries are injected here by script.js -->
+                </div>
+
+                <!-- Clear button — only shown when there are messages -->
+                <div id="clear-row" class="clear-row hidden">
+                    <button id="clear-btn" class="btn btn-secondary btn-sm">Clear Conversation</button>
+                </div>
+
+                <!-- Question input area -->
+                <div class="input-area">
+                    <textarea
+                        id="question-input"
+                        class="question-textarea"
+                        placeholder="Type your question here..."
+                        rows="3"
+                        maxlength="2000"
+                    ></textarea>
+                    <div class="input-actions">
+                        <span id="char-count" class="char-count">0 / 2000</span>
+                        <button id="ask-btn" class="btn btn-primary">Ask</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="site-footer">
+        <p>AI-Based Research Paper Explainer and Question Answering System Using RAG</p>
+    </footer>
+
+    <!-- ================================================================
+         ABOUT MODAL
+         ================================================================ -->
+    <div id="about-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+            <h3>About This System</h3>
+            <p>
+                This tool is an end-to-end Retrieval-Augmented Generation (RAG) system built for
+                academic research paper analysis.
+            </p>
+            <ul>
+                <li><strong>PDF Extraction:</strong> PyMuPDF</li>
+                <li><strong>Embeddings:</strong> Sentence Transformers (all-MiniLM-L6-v2)</li>
+                <li><strong>Vector Search:</strong> FAISS (Facebook AI Similarity Search)</li>
+                <li><strong>Language Model:</strong> Google Gemini API</li>
+                <li><strong>Backend:</strong> Python / Flask</li>
+            </ul>
+            <p>
+                Answers are grounded in the content of the uploaded paper. The system does not
+                generate unsupported information.
+            </p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

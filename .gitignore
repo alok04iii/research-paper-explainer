@@ -1,0 +1,23 @@
+# Environment variables & secrets
+.env
+
+# Python cache & build files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Uploaded data & indices
+data/uploads/*
+!data/uploads/.gitkeep
+faiss_index/

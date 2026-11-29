@@ -1,0 +1,658 @@
+/* =============================================================
+   style.css — Research Paper Explainer
+   Clean, minimal academic UI.
+   No gradients, no animations, no decorative elements.
+   ============================================================= */
+
+/* ---- Reset & Base ----------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f6;
+    color: #2c2c2c;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #2b4a7a;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 1.2rem;
+}
+
+/* ---- Site Header ------------------------------------------ */
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #d8d8d8;
+    padding: 12px 24px;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header-title h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.01em;
+}
+
+.header-subtitle {
+    font-size: 0.78rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+.header-nav .nav-link {
+    font-size: 0.85rem;
+    color: #2b4a7a;
+    padding: 4px 8px;
+    border: 1px solid #c0c8d8;
+    border-radius: 4px;
+}
+.header-nav .nav-link:hover {
+    background-color: #eef2f8;
+    text-decoration: none;
+}
+
+/* ---- Main Two-Panel Layout -------------------------------- */
+.main-layout {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    align-items: flex-start;
+}
+
+/* ---- Left Panel ------------------------------------------- */
+.panel-left {
+    width: 28%;
+    min-width: 240px;
+    background-color: #ffffff;
+    border: 1px solid #d8d8d8;
+    border-radius: 5px;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+/* ---- Right Panel ------------------------------------------ */
+.panel-right {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #d8d8d8;
+    border-radius: 5px;
+    padding: 24px;
+    min-width: 0;
+}
+
+/* ---- Panel Headings --------------------------------------- */
+.panel-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.panel-description {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+/* ---- Buttons ---------------------------------------------- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-family: Arial, Helvetica, sans-serif;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color 0.1s, border-color 0.1s;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: #2b4a7a;
+    color: #ffffff;
+    border-color: #2b4a7a;
+}
+.btn-primary:hover:not(:disabled) {
+    background-color: #1f3860;
+    border-color: #1f3860;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #2c2c2c;
+    border-color: #c8c8c8;
+}
+.btn-secondary:hover:not(:disabled) {
+    background-color: #e4e4e4;
+}
+
+.btn-danger {
+    background-color: #ffffff;
+    color: #b33030;
+    border-color: #c8a0a0;
+}
+.btn-danger:hover:not(:disabled) {
+    background-color: #fdf0f0;
+    border-color: #b33030;
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+}
+
+/* ---- File Select Area ------------------------------------- */
+.file-select-area {
+    margin-bottom: 10px;
+}
+
+#browse-btn {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.file-hint {
+    font-size: 0.8rem;
+    color: #777;
+    word-break: break-all;
+    min-height: 1.2em;
+}
+
+#upload-btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* ---- Document Status Area --------------------------------- */
+.doc-status-area {
+    margin-top: 16px;
+    border-top: 1px solid #e8e8e8;
+    padding-top: 14px;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #aaa;
+    flex-shrink: 0;
+}
+.status-dot.processing {
+    background-color: #d48c00;
+}
+.status-dot.ready {
+    background-color: #3a8a3a;
+}
+.status-dot.error {
+    background-color: #b33030;
+}
+
+.status-text {
+    font-size: 0.85rem;
+    color: #444;
+}
+
+/* ---- Document Info Table ---------------------------------- */
+.doc-info-card {
+    background-color: #f8f8f6;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.doc-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.doc-info-table td {
+    padding: 3px 0;
+    vertical-align: top;
+}
+
+.info-label {
+    color: #666;
+    width: 55px;
+    font-weight: normal;
+}
+
+.info-value {
+    color: #1a1a1a;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* ---- Loaded Papers List ----------------------------------- */
+.papers-list-label {
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.papers-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+.papers-list li {
+    font-size: 0.8rem;
+    color: #333;
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+    word-break: break-word;
+}
+
+.papers-list li:last-child {
+    border-bottom: none;
+}
+
+.paper-id-badge {
+    font-size: 0.7rem;
+    color: #2b4a7a;
+    background: #eef2f8;
+    border: 1px solid #c0c8d8;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-right: 5px;
+}
+
+#reset-btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* ---- Pre-upload Notice ------------------------------------ */
+.pre-upload-notice {
+    border: 1px dashed #c8c8c8;
+    border-radius: 4px;
+    padding: 32px 20px;
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    background-color: #fafafa;
+}
+
+/* ---- Q&A Section ------------------------------------------ */
+.qa-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---- Example Questions ------------------------------------ */
+.example-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.example-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.example-btn {
+    font-size: 0.8rem;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 5px 11px;
+    border: 1px solid #c0c8d8;
+    border-radius: 4px;
+    background-color: #f4f7fc;
+    color: #2b4a7a;
+    cursor: pointer;
+    text-align: left;
+}
+.example-btn:hover {
+    background-color: #eef2f8;
+    border-color: #2b4a7a;
+}
+
+/* ---- Conversation Area ------------------------------------ */
+.conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 4px 2px;
+    scroll-behavior: smooth;
+}
+
+/* ---- Question entry --------------------------------------- */
+.entry-question {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.entry-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: #888;
+}
+
+.entry-label.user-label {
+    color: #2b4a7a;
+}
+
+.entry-label.assistant-label {
+    color: #3a6a3a;
+}
+
+.question-text {
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    font-weight: 600;
+    padding: 8px 12px;
+    background-color: #f4f7fc;
+    border-left: 3px solid #2b4a7a;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ---- Answer entry ---------------------------------------- */
+.answer-text {
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    padding: 10px 14px;
+    background-color: #f8f8f6;
+    border: 1px solid #e0e0e0;
+    border-left: 3px solid #3a6a3a;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.65;
+}
+
+/* Markdown-rendered content inside answer */
+.answer-text p  { margin-bottom: 0.6em; }
+.answer-text p:last-child { margin-bottom: 0; }
+.answer-text h1, .answer-text h2, .answer-text h3,
+.answer-text h4, .answer-text h5, .answer-text h6 {
+    margin: 0.8em 0 0.4em;
+    font-size: 0.95rem;
+}
+.answer-text ul, .answer-text ol {
+    margin: 0.4em 0 0.4em 1.2em;
+}
+.answer-text li {
+    margin-bottom: 0.25em;
+}
+.answer-text code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.85em;
+    background: #ececec;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+.answer-text pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 12px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    margin: 0.5em 0;
+}
+.answer-text pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+.answer-text strong { color: #111; }
+.answer-text em     { color: #333; }
+.answer-text blockquote {
+    border-left: 3px solid #c0c0c0;
+    margin-left: 0;
+    padding-left: 12px;
+    color: #555;
+}
+
+/* ---- Source Citations ------------------------------------- */
+.sources-container {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background-color: #f0f4fa;
+    border: 1px solid #d0d8ea;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    color: #444;
+}
+
+.sources-label {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #2b4a7a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+}
+
+.source-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px 0;
+    border-bottom: 1px solid #dde4f0;
+}
+.source-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.source-meta {
+    color: #333;
+    font-weight: 600;
+}
+
+.source-snippet {
+    color: #666;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Generating / Loading indicator ---------------------- */
+.generating-indicator {
+    font-size: 0.85rem;
+    color: #666;
+    padding: 8px 0;
+    font-style: italic;
+}
+
+/* ---- Clear row -------------------------------------------- */
+.clear-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---- Input Area ------------------------------------------- */
+.input-area {
+    border: 1px solid #c8c8c8;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.question-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    border: none;
+    outline: none;
+    resize: vertical;
+    min-height: 72px;
+    background-color: #fff;
+}
+
+.question-textarea::placeholder {
+    color: #aaa;
+}
+
+.input-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background-color: #f8f8f6;
+    border-top: 1px solid #e8e8e8;
+}
+
+.char-count {
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+#ask-btn {
+    padding: 6px 20px;
+}
+
+/* ---- Site Footer ------------------------------------------ */
+.site-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #d8d8d8;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: auto;
+}
+
+/* ---- About Modal ------------------------------------------ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #fff;
+    border: 1px solid #c8c8c8;
+    border-radius: 5px;
+    padding: 28px 32px;
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.modal-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+.modal-box p {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.modal-box ul {
+    margin-bottom: 10px;
+    padding-left: 1.2rem;
+    color: #333;
+}
+
+.modal-box li {
+    margin-bottom: 4px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+    padding: 2px 6px;
+}
+.modal-close:hover {
+    color: #111;
+}
+
+/* ---- Utility classes -------------------------------------- */
+.hidden {
+    display: none !important;
+}
+
+/* ---- Responsive — tablet / mobile ------------------------- */
+@media (max-width: 768px) {
+    .main-layout {
+        flex-direction: column;
+        padding: 0 12px;
+        margin: 12px auto;
+    }
+
+    .panel-left {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .conversation {
+        max-height: 360px;
+    }
+}
